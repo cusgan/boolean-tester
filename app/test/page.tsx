@@ -108,18 +108,9 @@ export default function TestPage() {
 
           {/* Problem statement */}
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
-            <p className="text-sm font-semibold text-gray-600 uppercase tracking-wide mb-3">Premises</p>
-            <ol className="space-y-1 mb-4">
-              {problem.premises.map((p, i) => (
-                <li key={i} className="flex items-baseline gap-3 text-sm">
-                  <span className="text-gray-400 font-mono text-xs w-5 shrink-0 select-none">P{i + 1}</span>
-                  <span className="font-mono text-gray-800">{p}</span>
-                </li>
-              ))}
-            </ol>
-            <div className="pt-3 border-t border-gray-100 flex items-baseline gap-3">
+            <div className="flex items-baseline gap-3">
               <span className="text-sm font-semibold text-gray-600 uppercase tracking-wide shrink-0">Prove:</span>
-              <span className="font-mono font-semibold text-blue-700 text-sm">{problem.conclusion}</span>
+              <span className="font-mono font-semibold text-blue-700 text-base">{problem.conclusion}</span>
             </div>
           </div>
         </div>
