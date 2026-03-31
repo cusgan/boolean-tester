@@ -88,11 +88,6 @@ const ProofBuilder = forwardRef<ProofBuilderHandle, ProofBuilderProps>(
 
     return (
       <div className="space-y-3">
-        <SymbolToolbar
-          focusedInputRef={focusedInputRef}
-          onInsert={handleInsertSymbol}
-        />
-
         <div className="rounded-lg border border-gray-200 shadow-sm overflow-hidden bg-white">
           {/* Header - Hidden on mobile */}
           <div className="hidden sm:grid grid-cols-[40px_1fr_180px_100px] bg-gray-100 border-b border-gray-200 text-xs font-semibold text-gray-500 uppercase tracking-wide">
@@ -115,6 +110,11 @@ const ProofBuilder = forwardRef<ProofBuilderHandle, ProofBuilderProps>(
             ))}
           </div>
         </div>
+
+        <SymbolToolbar
+          focusedInputRef={focusedInputRef}
+          onInsert={handleInsertSymbol}
+        />
 
         <div className="flex gap-2">
           <button
