@@ -174,32 +174,34 @@ Expected path: MT(P1,P2)→¬p, HS(P3,P4)→¬p→(r∧s), MP→r∧s, Simp×2�
 
 Rules: **MT, HS, MP×2, Simp×2, DS, Conj**
 
-### Problem 2 — Pure Propositional (4 premises, 4 derived steps)
+### Problem 2 — Pure Propositional (5 premises, 5 derived steps)
 
-| Premise | Formula | | Prove | t |
+| Premise | Formula | | Prove | u |
 |---|---|---|---|---|
-| P1 | p → (q ∨ r) |
+| P1 | p → (q ∧ r) |
 | P2 | p |
-| P3 | ¬q |
-| P4 | r → (s ∧ t) |
+| P3 | r → (s ∨ t) |
+| P4 | ¬s |
+| P5 | t → u |
 
-Expected path: MP(P1,P2)→q ∨ r, DS(q ∨ r, P3)→r, MP(P4,r)→s ∧ t, Simp(s ∧ t)→t
+Expected path: MP(P1,P2)→q ∧ r, Simp(q ∧ r)→r, MP(P3,r)→s ∨ t, DS(s ∨ t, P4)→t, MP(P5,t)→u
 
-Rules: **MP×2, DS, Simp**
+Rules: **MP×3, Simp, DS**
 
-### Problem 3 — Pure Propositional (5 premises, 4 derived steps)
+### Problem 3 — Pure Propositional (6 premises, 5 derived steps)
 
-| Premise | Formula | | Prove | t |
+| Premise | Formula | | Prove | u |
 |---|---|---|---|---|
 | P1 | p → q |
 | P2 | q → r |
 | P3 | ¬r ∨ s |
 | P4 | ¬s |
-| P5 | p ∨ t |
+| P5 | ¬p → t |
+| P6 | t → u |
 
-Expected path: DS(P3, P4)→¬r, HS(P1,P2)→p → r, MT(p → r, ¬r)→¬p, DS(P5, ¬p)→t
+Expected path: DS(P3, P4)→¬r, HS(P1,P2)→p → r, MT(p → r, ¬r)→¬p, MP(P5, ¬p)→t, MP(P6,t)→u
 
-Rules: **DS×2, HS, MT**
+Rules: **MP×2, DS, HS, MT**
 
 ---
 
