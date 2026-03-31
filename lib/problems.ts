@@ -40,3 +40,10 @@ export const PROBLEMS: Problem[] = [
     conclusion: 'u',
   },
 ]
+
+export const TUTORIAL_PROBLEM: Problem = {
+  id: 1,
+  title: 'Tutorial Problem',
+  premises: ['p → q', 'p'],
+  conclusion: 'q',
+}

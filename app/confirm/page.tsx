@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useTestContext } from '@/context/TestContext'
@@ -8,8 +8,6 @@ import { useTestContext } from '@/context/TestContext'
 export default function ConfirmPage() {
   const router = useRouter()
   const ctx = useTestContext()
-  const [error, setError] = useState('')
-  const [submitting, setSubmitting] = useState(false)
 
   useEffect(() => {
     if (!ctx.hydrated) return
@@ -22,38 +20,6 @@ export default function ConfirmPage() {
     }
   }, [ctx.hydrated]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const handleStart = async () => {
-    setError('')
-    setSubmitting(true)
-    try {
-      const res = await fetch('/api/students/start', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ schoolEmail: ctx.schoolEmail }),
-      })
-
-      if (res.status === 409) {
-        setError('This email has already been used to start the test. If you believe this is an error, please contact your instructor.')
-        setSubmitting(false)
-        return
-      }
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}))
-        setError(data.error ?? 'Something went wrong. Please try again.')
-        setSubmitting(false)
-        return
-      }
-
-      const data = await res.json()
-      ctx.startTimer(new Date(data.test_started_at).getTime())
-      router.replace('/test')
-    } catch {
-      setError('Network error. Please check your connection and try again.')
-      setSubmitting(false)
-    }
-  }
-
   if (!ctx.hydrated || !ctx.schoolEmail) return null
 
   const levelLabel = ctx.level ? `${ctx.level}${['st','nd','rd','th'][Math.min(ctx.level - 1, 3)]} Year` : '—'
@@ -63,7 +29,7 @@ export default function ConfirmPage() {
       <div className="w-full max-w-lg">
         <div className="mb-8 text-center">
           <h1 className="text-2xl font-bold tracking-tight text-gray-900">Confirm Your Information</h1>
-          <p className="mt-1 text-sm text-gray-500">Review carefully before starting — you cannot go back once the test begins.</p>
+          <p className="mt-1 text-sm text-gray-500">Review carefully before continuing — you cannot go back once the test begins.</p>
         </div>
 
         <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8 space-y-6">
@@ -101,7 +67,7 @@ export default function ConfirmPage() {
             </div>
             <div>
               <dt className="text-gray-500 font-medium">Taken DS1 Before?</dt>
-              <dd className="text-gray-900 mt-0.5">{ctx.hasTakenDs1 ? 'Yes' : 'No'}</dd>
+              <dd className="text-gray-900 mt-0.5">{ctx.hasTakenDs1 ? 'Yes' : 'No, this is my first time'}</dd>
             </div>
             <div>
               <dt className="text-gray-500 font-medium">Confidence Level</dt>
@@ -123,24 +89,17 @@ export default function ConfirmPage() {
             </p>
             <p>• This is a <strong>research pretest</strong>. Your performance is <strong>not scored or graded</strong> for your course, but completing all problems is required for the study.</p>
             <p>• Please <strong>answer honestly</strong> based on your current understanding. Do not use external resources.</p>
-            <p>• The test has a <strong>20-minute timer</strong> that starts immediately. It cannot be paused.</p>
+            <p>• The test has a <strong>20-minute timer</strong> that starts immediately after the tutorial. It cannot be paused.</p>
             <p>• There are <strong>3 proof problems</strong>. You cannot go back once a problem is submitted.</p>
           </div>
-
-          {error && (
-            <div className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
-              {error}
-            </div>
-          )}
 
           <div className="flex flex-col gap-3 sm:flex-row-reverse sm:items-center">
             <button
               type="button"
-              onClick={handleStart}
-              disabled={submitting}
-              className="flex-1 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white text-center hover:bg-blue-700 active:bg-blue-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              onClick={() => router.push('/tutorial')}
+              className="flex-1 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white text-center hover:bg-blue-700 active:bg-blue-800 transition-colors"
             >
-              {submitting ? 'Starting…' : 'Start Test →'}
+              Continue to Tutorial →
             </button>
             <Link
               href="/"
