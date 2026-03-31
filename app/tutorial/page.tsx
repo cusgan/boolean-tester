@@ -100,9 +100,20 @@ export default function TutorialPage() {
 
           <ProofBuilder problem={TUTORIAL_PROBLEM} />
           
-          <div className="mt-6 p-3 bg-amber-50 rounded-lg border border-amber-100 text-xs text-amber-800 flex gap-3">
-            <div className="font-bold shrink-0">Tip:</div>
-            <p>Try to prove <span className="font-mono font-bold">q</span> by adding a step with rule <span className="font-mono font-bold">MP</span> citing lines <span className="font-mono font-bold">1, 2</span>.</p>
+          <div className="mt-6 p-4 bg-amber-50 rounded-lg border border-amber-100 text-xs text-amber-800 flex flex-col gap-3">
+            <div className="flex gap-3">
+              <div className="font-bold shrink-0">How to solve this:</div>
+              <div className="space-y-1">
+                <p>1. Click <span className="font-bold text-blue-600">+ Add Step</span>.</p>
+                <p>2. In the <span className="font-bold">Formula</span> box, type <span className="font-mono font-bold">q</span>.</p>
+                <p>3. In the <span className="font-bold">Rule</span> box, type <span className="font-mono font-bold">Modus Ponens</span>.</p>
+                <p>4. In the <span className="font-bold">Lines</span> box, type <span className="font-mono font-bold">1, 2</span>.</p>
+              </div>
+            </div>
+            <div className="pt-2 border-t border-amber-200/50 space-y-2 italic">
+              <p>• <strong>Note:</strong> Spacing and spelling for rules are <strong>not strict</strong> (e.g., &quot;MP&quot;, &quot;modusponens&quot;, and &quot;Modus Ponens&quot; are all acceptable) as your work will be <strong>checked by a human researcher</strong>.</p>
+              <p>• Remember: This is <strong>not graded</strong>. We only want to test your current understanding of the rules.</p>
+            </div>
           </div>
         </div>
 
