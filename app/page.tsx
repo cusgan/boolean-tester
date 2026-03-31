@@ -53,8 +53,8 @@ export default function StudentInfoPage() {
       setError('Please enter your full name.')
       return
     }
-    if (!schoolEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(schoolEmail.trim())) {
-      setError('Please enter a valid school email address.')
+    if (!schoolEmail.trim() || !/^[^\s@]+@cit\.edu$/.test(schoolEmail.trim().toLowerCase())) {
+      setError('Please enter a valid school email address ending in @cit.edu')
       return
     }
     if (!course) {

@@ -106,12 +106,17 @@ export default function ConfirmPage() {
           </dl>
 
           {/* Warnings */}
-          <div className="rounded-lg bg-gray-50 border border-gray-200 p-4 space-y-1.5 text-xs text-gray-600">
-            <p className="font-semibold text-gray-700 mb-1">Before you begin:</p>
-            <p>• The test has a <strong>20-minute timer</strong> that starts immediately when you click &quot;Start Test.&quot; It cannot be paused.</p>
-            <p>• There are <strong>3 proof problems</strong>. Once you submit a problem, you cannot go back to it.</p>
-            <p>• Do not refresh or close this browser tab during the test.</p>
-            <p>• You may only take this test once per email address.</p>
+          <div className="rounded-lg bg-blue-50 border border-blue-200 p-4 space-y-2.5 text-xs text-blue-800">
+            <p className="font-semibold text-blue-900 uppercase tracking-wide flex items-center gap-1.5">
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+              </svg>
+              Research Participation Notice
+            </p>
+            <p>• This is a <strong>research pretest</strong>. Your performance is <strong>not scored or graded</strong> for your course, but completing all problems is required for the study.</p>
+            <p>• Please <strong>answer honestly</strong> based on your current understanding. Do not use external resources.</p>
+            <p>• The test has a <strong>20-minute timer</strong> that starts immediately. It cannot be paused.</p>
+            <p>• There are <strong>3 proof problems</strong>. You cannot go back once a problem is submitted.</p>
           </div>
 
           {error && (

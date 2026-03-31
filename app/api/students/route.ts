@@ -25,8 +25,8 @@ export async function POST(request: Request) {
   }
 
   const normalizedEmail = schoolEmail.toLowerCase().trim()
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
-    return Response.json({ error: 'Invalid email format' }, { status: 400 })
+  if (!/^[^\s@]+@cit\.edu$/.test(normalizedEmail)) {
+    return Response.json({ error: 'Invalid email format. Only @cit.edu emails are allowed.' }, { status: 400 })
   }
 
   if (!(COURSES as readonly string[]).includes(course)) {
