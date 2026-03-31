@@ -103,6 +103,14 @@ export default function ConfirmPage() {
               <dt className="text-gray-500 font-medium">Taken DS1 Before?</dt>
               <dd className="text-gray-900 mt-0.5">{ctx.hasTakenDs1 ? 'Yes' : 'No'}</dd>
             </div>
+            <div>
+              <dt className="text-gray-500 font-medium">Confidence Level</dt>
+              <dd className="text-gray-900 mt-0.5">{ctx.confidenceLevel} / 5</dd>
+            </div>
+            <div className="col-span-2">
+              <dt className="text-gray-500 font-medium">Reported Weaknesses</dt>
+              <dd className="text-gray-900 mt-0.5 italic text-xs leading-relaxed">{ctx.difficultiesText}</dd>
+            </div>
           </dl>
 
           {/* Warnings */}

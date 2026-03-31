@@ -21,6 +21,8 @@ export interface TestState {
   level: number
   section: string
   hasTakenDs1: boolean
+  confidenceLevel: number
+  difficultiesText: string
   timerStartedAt?: number
   currentProblem?: 1 | 2 | 3
   problemStartTimes?: Record<string, number>

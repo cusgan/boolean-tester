@@ -16,6 +16,8 @@ export default function StudentInfoPage() {
   const [level, setLevel] = useState('')
   const [section, setSection] = useState('')
   const [hasTakenDs1, setHasTakenDs1] = useState<boolean | null>(null)
+  const [confidenceLevel, setConfidenceLevel] = useState<number | null>(null)
+  const [difficultiesText, setDifficultiesText] = useState('')
   const [privacyAgreed, setPrivacyAgreed] = useState(false)
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -43,6 +45,8 @@ export default function StudentInfoPage() {
     if (ctx.level) setLevel(String(ctx.level))
     if (ctx.section) setSection(ctx.section)
     if (ctx.hasTakenDs1 !== undefined) setHasTakenDs1(ctx.hasTakenDs1)
+    if (ctx.confidenceLevel) setConfidenceLevel(ctx.confidenceLevel)
+    if (ctx.difficultiesText) setDifficultiesText(ctx.difficultiesText)
   }, [ctx.hydrated]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -73,6 +77,14 @@ export default function StudentInfoPage() {
       setError('Please answer whether you have taken DS1 before.')
       return
     }
+    if (confidenceLevel === null) {
+      setError('Please rate your current confidence level.')
+      return
+    }
+    if (!difficultiesText.trim()) {
+      setError('Please briefly describe your current weaknesses or difficulties.')
+      return
+    }
     if (!privacyAgreed) {
       setError('You must agree to the privacy policy to continue.')
       return
@@ -91,6 +103,8 @@ export default function StudentInfoPage() {
           level: Number(level),
           section,
           hasTakenDs1,
+          confidenceLevel,
+          difficultiesText: difficultiesText.trim(),
         }),
       })
 
@@ -115,6 +129,8 @@ export default function StudentInfoPage() {
         level: Number(level),
         section,
         hasTakenDs1,
+        confidenceLevel,
+        difficultiesText: difficultiesText.trim(),
       })
 
       router.push('/confirm')
@@ -256,9 +272,47 @@ export default function StudentInfoPage() {
                     onChange={() => setHasTakenDs1(false)}
                     className="text-blue-600 focus:ring-blue-500"
                   />
-                  <span className="text-sm text-gray-700">No</span>
+                  <span className="text-sm text-gray-700">No, this is my first time</span>
                 </label>
               </div>
+            </div>
+
+            {/* Confidence Level */}
+            <div>
+              <p className="text-sm font-medium text-gray-700 mb-2">
+                How would you rate your current confidence in proving using rules of inference? <span className="text-red-500">*</span>
+              </p>
+              <div className="flex justify-between items-center gap-2 max-w-sm">
+                <span className="text-xs text-gray-400">Very Low</span>
+                {[1, 2, 3, 4, 5].map((num) => (
+                  <button
+                    key={num}
+                    type="button"
+                    onClick={() => setConfidenceLevel(num)}
+                    className={`w-10 h-10 rounded-full border transition-all flex items-center justify-center font-semibold ${
+                      confidenceLevel === num
+                        ? 'bg-blue-600 border-blue-600 text-white shadow-md'
+                        : 'bg-white border-gray-200 text-gray-600 hover:border-blue-300'
+                    }`}
+                  >
+                    {num}
+                  </button>
+                ))}
+                <span className="text-xs text-gray-400">Very High</span>
+              </div>
+            </div>
+
+            {/* Weaknesses/Difficulties */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                What are your current weaknesses or difficulties in proving using rules of inference? <span className="text-red-500">*</span>
+              </label>
+              <textarea
+                value={difficultiesText}
+                onChange={(e) => setDifficultiesText(e.target.value)}
+                placeholder="e.g. Identifying which rule to use, dealing with negations..."
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent min-h-[80px] resize-none"
+              />
             </div>
 
             {/* Privacy Policy */}

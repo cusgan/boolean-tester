@@ -20,6 +20,8 @@ interface TestContextValue {
   level?: number
   section?: string
   hasTakenDs1?: boolean
+  confidenceLevel?: number
+  difficultiesText?: string
   timerStartedAt?: number
   currentProblem?: 1 | 2 | 3
   problemStartTimes?: Record<string, number>
@@ -120,6 +122,8 @@ export function TestContextProvider({ children }: { children: React.ReactNode })
         level: state.level,
         section: state.section,
         hasTakenDs1: state.hasTakenDs1,
+        confidenceLevel: state.confidenceLevel,
+        difficultiesText: state.difficultiesText,
         timerStartedAt: state.timerStartedAt,
         currentProblem: state.currentProblem as 1 | 2 | 3 | undefined,
         problemStartTimes: state.problemStartTimes,

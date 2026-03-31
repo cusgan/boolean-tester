@@ -9,7 +9,7 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Invalid JSON' }, { status: 400 })
   }
 
-  const { firstName, lastName, schoolEmail, course, level, section, hasTakenDs1 } = body as Record<string, unknown>
+  const { firstName, lastName, schoolEmail, course, level, section, hasTakenDs1, confidenceLevel, difficultiesText } = body as Record<string, unknown>
 
   // Validate
   if (
@@ -19,7 +19,9 @@ export async function POST(request: Request) {
     typeof course !== 'string' ||
     typeof level !== 'number' ||
     typeof section !== 'string' ||
-    typeof hasTakenDs1 !== 'boolean'
+    typeof hasTakenDs1 !== 'boolean' ||
+    typeof confidenceLevel !== 'number' ||
+    typeof difficultiesText !== 'string'
   ) {
     return Response.json({ error: 'Missing or invalid fields' }, { status: 400 })
   }
@@ -67,6 +69,8 @@ export async function POST(request: Request) {
         level,
         section,
         has_taken_ds1: hasTakenDs1,
+        confidence_level: confidenceLevel,
+        difficulties_text: difficultiesText.trim(),
         privacy_agreed: true,
       },
       { onConflict: 'school_email' }
