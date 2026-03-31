@@ -1,7 +1,5 @@
 'use client'
 
-import { PROPOSITIONAL_RULES } from '@/lib/constants'
-
 interface RuleSelectorProps {
   value: string
   onChange: (value: string) => void
@@ -10,20 +8,15 @@ interface RuleSelectorProps {
 
 export default function RuleSelector({ value, onChange, disabled }: RuleSelectorProps) {
   return (
-    <select
+    <input
+      type="text"
       value={value}
       onChange={(e) => onChange(e.target.value)}
       disabled={disabled}
-      className="w-full text-sm bg-transparent border-0 focus:outline-none focus:ring-1 focus:ring-blue-400 rounded px-1 py-0.5 cursor-pointer disabled:cursor-default text-gray-800"
-    >
-      <option value="">Select rule…</option>
-      <optgroup label="Propositional">
-        {PROPOSITIONAL_RULES.map((rule) => (
-          <option key={rule} value={rule}>
-            {rule}
-          </option>
-        ))}
-      </optgroup>
-    </select>
+      placeholder="Rule…"
+      className="w-full text-sm bg-transparent border-0 focus:outline-none focus:ring-1 focus:ring-blue-400 rounded px-1 py-0.5 placeholder:text-gray-300 disabled:cursor-default text-gray-800"
+      autoComplete="off"
+      spellCheck={false}
+    />
   )
 }

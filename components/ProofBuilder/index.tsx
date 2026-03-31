@@ -143,6 +143,23 @@ const ProofBuilder = forwardRef<ProofBuilderHandle, ProofBuilderProps>(
             Delete Last Step
           </button>
         </div>
+
+        {/* Rules Legend */}
+        <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+          <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-2">Rule Abbreviations</p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1 text-xs text-gray-500 font-mono">
+            <div><span className="text-gray-800 font-bold">MP</span>: Modus Ponens</div>
+            <div><span className="text-gray-800 font-bold">MT</span>: Modus Tollens</div>
+            <div><span className="text-gray-800 font-bold">HS</span>: Hypothetical Syllogism</div>
+            <div><span className="text-gray-800 font-bold">DS</span>: Disjunctive Syllogism</div>
+            <div><span className="text-gray-800 font-bold">Simp</span>: Simplification</div>
+            <div><span className="text-gray-800 font-bold">Conj</span>: Conjunction</div>
+            <div><span className="text-gray-800 font-bold">Add</span>: Addition</div>
+            <div><span className="text-gray-800 font-bold">Res</span>: Resolution</div>
+            <div><span className="text-gray-800 font-bold">DN</span>: Double Negation</div>
+            <div><span className="text-gray-800 font-bold">DeM</span>: De Morgan&apos;s</div>
+          </div>
+        </div>
       </div>
     )
   }
