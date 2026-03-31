@@ -44,6 +44,7 @@ export function TestContextProvider({ children }: { children: React.ReactNode })
   useEffect(() => {
     try {
       const stored = localStorage.getItem(LS_KEY)
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (stored) setState(JSON.parse(stored))
     } catch {
       // ignore parse errors
@@ -112,7 +113,16 @@ export function TestContextProvider({ children }: { children: React.ReactNode })
   return (
     <TestContext.Provider
       value={{
-        ...state,
+        schoolEmail: state.schoolEmail,
+        firstName: state.firstName,
+        lastName: state.lastName,
+        course: state.course,
+        level: state.level,
+        section: state.section,
+        hasTakenDs1: state.hasTakenDs1,
+        timerStartedAt: state.timerStartedAt,
+        currentProblem: state.currentProblem as 1 | 2 | 3 | undefined,
+        problemStartTimes: state.problemStartTimes,
         hydrated,
         setStudentInfo,
         startTimer,

@@ -28,13 +28,12 @@ export default function TestPage() {
     }
     // Restore currentProblem from context
     if (ctx.currentProblem) {
-      setCurrentProblem(ctx.currentProblem)
+      setCurrentProblem(ctx.currentProblem) // eslint-disable-line react-hooks/set-state-in-effect
     }
   }, [ctx.hydrated]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const submitAnswer = useCallback(async (
-    problemNum: 1 | 2 | 3,
-    isAutoSubmit = false
+    problemNum: 1 | 2 | 3
   ): Promise<boolean> => {
     const steps = proofBuilderRef.current?.getSteps() ?? []
     const startTime = ctx.problemStartTimes?.[String(problemNum)]
@@ -62,7 +61,7 @@ export default function TestPage() {
   const handleTimerExpire = useCallback(async () => {
     setTimerExpired(true)
     // Auto-submit current problem (ON CONFLICT DO NOTHING handles race with manual submit)
-    await submitAnswer(currentProblem, true)
+    await submitAnswer(currentProblem)
     router.replace('/complete')
   }, [currentProblem, submitAnswer, router])
 
@@ -79,9 +78,8 @@ export default function TestPage() {
     }
 
     if (currentProblem < 3) {
-      const next = (currentProblem + 1) as 1 | 2 | 3
-      ctx.advanceProblem(next)
-      setCurrentProblem(next)
+      ctx.advanceProblem()
+      setCurrentProblem((currentProblem + 1) as 1 | 2 | 3)
       setSubmitError('')
       setSubmitting(false)
     } else {

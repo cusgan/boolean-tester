@@ -108,7 +108,7 @@ export default function ConfirmPage() {
           {/* Warnings */}
           <div className="rounded-lg bg-gray-50 border border-gray-200 p-4 space-y-1.5 text-xs text-gray-600">
             <p className="font-semibold text-gray-700 mb-1">Before you begin:</p>
-            <p>• The test has a <strong>20-minute timer</strong> that starts immediately when you click "Start Test." It cannot be paused.</p>
+            <p>• The test has a <strong>20-minute timer</strong> that starts immediately when you click &quot;Start Test.&quot; It cannot be paused.</p>
             <p>• There are <strong>3 proof problems</strong>. Once you submit a problem, you cannot go back to it.</p>
             <p>• Do not refresh or close this browser tab during the test.</p>
             <p>• You may only take this test once per email address.</p>

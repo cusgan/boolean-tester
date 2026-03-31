@@ -35,6 +35,7 @@ export default function StudentInfoPage() {
     }
 
     // Pre-populate from localStorage state if form was already submitted
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (ctx.firstName) setFirstName(ctx.firstName)
     if (ctx.lastName) setLastName(ctx.lastName)
     if (ctx.schoolEmail) setSchoolEmail(ctx.schoolEmail)

@@ -12,12 +12,16 @@ export default function Timer({ timerStartedAt, onExpire }: TimerProps) {
   const [remaining, setRemaining] = useState<number | null>(null)
   const expiredRef = useRef(false)
   const onExpireRef = useRef(onExpire)
-  onExpireRef.current = onExpire
+
+  useEffect(() => {
+    onExpireRef.current = onExpire
+  }, [onExpire])
 
   useEffect(() => {
     const calc = () =>
       Math.max(0, TIMER_DURATION - Math.floor((Date.now() - timerStartedAt) / 1000))
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setRemaining(calc())
 
     const interval = setInterval(() => {

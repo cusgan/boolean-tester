@@ -28,8 +28,11 @@ export const PROBLEMS: Problem[] = [
   {
     id: 3,
     title: 'Problem 3',
-    // TODO: Researcher defines this problem before deployment
-    premises: [],
-    conclusion: '',
+    premises: [
+      '∀x (P(x) → (Q(x) ∨ R(x)))',
+      '∀x (¬Q(x))',
+      '∀x P(x)',
+    ],
+    conclusion: '∀x R(x)',
   },
 ]
