@@ -1,6 +1,6 @@
 'use client'
 
-import type { MutableRefObject } from 'react'
+import { useState, useEffect, type MutableRefObject } from 'react'
 import type { ProofStep } from '@/lib/types'
 import RuleSelector from './RuleSelector'
 
@@ -19,14 +19,32 @@ export default function ProofRow({
   onFocus,
   focusedInputRef,
 }: ProofRowProps) {
-  const citedDisplay = step.cited.length > 0 ? step.cited.join(', ') : ''
+  const [citedInput, setCitedInput] = useState('')
 
-  const handleCitedChange = (raw: string) => {
-    const cited = raw
+  // Sync local state with prop when it changes (e.g. initial load or parent update)
+  useEffect(() => {
+    const formatted = step.cited.join(', ')
+    // Only update if the parsed numbers don't match to avoid interrupting user typing
+    const currentParsed = citedInput
+      .split(',')
+      .map((s) => parseInt(s.trim(), 10))
+      .filter((n) => !isNaN(n))
+    
+    if (JSON.stringify(currentParsed) !== JSON.stringify(step.cited)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setCitedInput(formatted)
+    }
+  }, [step.cited]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const handleCitedChange = (val: string) => {
+    setCitedInput(val)
+    
+    const parsed = val
       .split(',')
       .map((s) => parseInt(s.trim(), 10))
       .filter((n) => !isNaN(n) && n > 0)
-    onUpdate({ cited })
+    
+    onUpdate({ cited: parsed })
   }
 
   if (isLocked) {
@@ -71,7 +89,7 @@ export default function ProofRow({
       <td className="px-3 py-1.5 w-24">
         <input
           type="text"
-          value={citedDisplay}
+          value={citedInput}
           onChange={(e) => handleCitedChange(e.target.value)}
           placeholder="1, 2"
           className="w-full font-mono text-sm bg-transparent border-0 focus:outline-none focus:ring-1 focus:ring-blue-400 rounded px-1 py-0.5 placeholder:text-gray-300"
