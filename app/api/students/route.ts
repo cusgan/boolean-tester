@@ -41,6 +41,21 @@ export async function POST(request: Request) {
 
   const supabase = createServerClient()
 
+  // 1. Check if student exists and has started
+  const { data: existing } = await supabase
+    .from('student_info')
+    .select('test_started_at')
+    .eq('school_email', normalizedEmail)
+    .single()
+
+  if (existing && existing.test_started_at) {
+    return Response.json(
+      { error: 'This email has already been used to take the test.' },
+      { status: 409 }
+    )
+  }
+
+  // 2. Upsert (allowed if new or not started)
   const { data, error } = await supabase
     .from('student_info')
     .upsert(
@@ -54,35 +69,13 @@ export async function POST(request: Request) {
         has_taken_ds1: hasTakenDs1,
         privacy_agreed: true,
       },
-      {
-        onConflict: 'school_email',
-        ignoreDuplicates: false,
-      }
+      { onConflict: 'school_email' }
     )
-    .select('school_email, test_started_at')
+    .select('school_email')
 
-  // The upsert uses a conditional update via DB constraint:
-  // if test_started_at IS NOT NULL, Supabase returns 0 rows (DO NOTHING path)
-  // We achieve this via a raw SQL approach instead:
   if (error) {
     console.error('Upsert error:', error)
     return Response.json({ error: 'Database error' }, { status: 500 })
-  }
-
-  // If no rows returned, it means test already started for this email
-  if (!data || data.length === 0) {
-    return Response.json(
-      { error: 'This email has already been used to take the test.' },
-      { status: 409 }
-    )
-  }
-
-  // Check if the returned row already has test_started_at set
-  if (data[0].test_started_at) {
-    return Response.json(
-      { error: 'This email has already been used to take the test.' },
-      { status: 409 }
-    )
   }
 
   return Response.json({ schoolEmail: data[0].school_email })

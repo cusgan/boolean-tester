@@ -77,7 +77,7 @@ export function TestContextProvider({ children }: { children: React.ReactNode })
         ...prev,
         timerStartedAt,
         currentProblem: 1,
-        problemStartTimes: { '1': Date.now() },
+        problemStartTimes: { '1': timerStartedAt },
       }
       persist(next)
       return next
