@@ -25,4 +25,4 @@ export const PROPOSITIONAL_RULES = [
 
 export const SYMBOLS = ['∧', '∨', '¬', '→', '↔', '⊕', '(', ')'] as const
 
-export const TIMER_DURATION = 30 // 30 seconds for testing
+export const TIMER_DURATION = 1200 // 20 minutes in seconds
