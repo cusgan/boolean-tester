@@ -174,23 +174,32 @@ Expected path: MT(P1,P2)→¬p, HS(P3,P4)→¬p→(r∧s), MP→r∧s, Simp×2�
 
 Rules: **MT, HS, MP×2, Simp×2, DS, Conj**
 
-### Problem 2 — Predicate + Propositional (4 premises, 11 derived steps)
+### Problem 2 — Pure Propositional (4 premises, 4 derived steps)
 
-| Premise | Formula | | Prove | ∃x (S(x) ∧ T(x)) |
+| Premise | Formula | | Prove | t |
 |---|---|---|---|---|
-| P1 | ∀x (P(x) → (Q(x) ∧ R(x))) |
-| P2 | ∀x (R(x) → S(x)) |
-| P3 | ∃x P(x) |
-| P4 | ∀x (Q(x) → T(x)) |
+| P1 | p → (q ∨ r) |
+| P2 | p |
+| P3 | ¬q |
+| P4 | r → (s ∧ t) |
 
-Expected path: EI(P3)→P(a), UI×3 to instantiate at a, MP(P(a)→(Q∧R), P(a))→Q(a)∧R(a), Simp×2→Q(a),R(a), MP×2→S(a),T(a), Conj→S(a)∧T(a), EG→∃x(S(x)∧T(x))
+Expected path: MP(P1,P2)→q ∨ r, DS(q ∨ r, P3)→r, MP(P4,r)→s ∧ t, Simp(s ∧ t)→t
 
-Rules: **EI, UI×3, MP×3, Simp×2, Conj, EG**
+Rules: **MP×2, DS, Simp**
 
-> EI must be applied before UI to avoid variable capture. Constant `a` from EI cannot be used with UG. UG is reserved for Problem 3.
+### Problem 3 — Pure Propositional (5 premises, 4 derived steps)
 
-### Problem 3 — Researcher-Defined
-Researcher fills in `lib/problems.ts`. Recommend including UG (Universal Generalization) to cover all 4 predicate rules, plus Addition and/or Resolution.
+| Premise | Formula | | Prove | t |
+|---|---|---|---|---|
+| P1 | p → q |
+| P2 | q → r |
+| P3 | ¬r ∨ s |
+| P4 | ¬s |
+| P5 | p ∨ t |
+
+Expected path: DS(P3, P4)→¬r, HS(P1,P2)→p → r, MT(p → r, ¬r)→¬p, DS(P5, ¬p)→t
+
+Rules: **DS×2, HS, MT**
 
 ---
 

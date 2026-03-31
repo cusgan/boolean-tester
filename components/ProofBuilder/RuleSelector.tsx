@@ -1,6 +1,6 @@
 'use client'
 
-import { PROPOSITIONAL_RULES, PREDICATE_RULES } from '@/lib/constants'
+import { PROPOSITIONAL_RULES } from '@/lib/constants'
 
 interface RuleSelectorProps {
   value: string
@@ -19,13 +19,6 @@ export default function RuleSelector({ value, onChange, disabled }: RuleSelector
       <option value="">Select rule…</option>
       <optgroup label="Propositional">
         {PROPOSITIONAL_RULES.map((rule) => (
-          <option key={rule} value={rule}>
-            {rule}
-          </option>
-        ))}
-      </optgroup>
-      <optgroup label="Predicate">
-        {PREDICATE_RULES.map((rule) => (
           <option key={rule} value={rule}>
             {rule}
           </option>

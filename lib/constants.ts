@@ -23,13 +23,6 @@ export const PROPOSITIONAL_RULES = [
   "De Morgan's (DeM)",
 ] as const
 
-export const PREDICATE_RULES = [
-  'Universal Instantiation (UI)',
-  'Universal Generalization (UG)',
-  'Existential Instantiation (EI)',
-  'Existential Generalization (EG)',
-] as const
-
-export const SYMBOLS = ['∧', '∨', '¬', '→', '↔', '∀', '∃', '⊕', '(', ')'] as const
+export const SYMBOLS = ['∧', '∨', '¬', '→', '↔', '⊕', '(', ')'] as const
 
 export const TIMER_DURATION = 1200 // 20 minutes in seconds
