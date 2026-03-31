@@ -49,23 +49,33 @@ export default function ProofRow({
 
   if (isLocked) {
     return (
-      <tr className="bg-gray-50 border-b border-gray-100">
-        <td className="px-3 py-2 text-gray-400 font-mono text-xs w-10 select-none">
+      <div className="grid grid-cols-[40px_1fr] sm:grid-cols-[40px_1fr_180px_100px] bg-gray-50/50 items-center text-sm">
+        <div className="px-3 py-2 text-gray-400 font-mono text-xs select-none">
           {step.line}
-        </td>
-        <td className="px-3 py-2 font-mono text-sm text-gray-700">{step.formula}</td>
-        <td className="px-3 py-2 text-gray-400 text-xs italic">Premise</td>
-        <td className="px-3 py-2 text-gray-300 text-xs">—</td>
-      </tr>
+        </div>
+        <div className="px-3 py-2 font-mono text-gray-700 break-all">
+          {step.formula}
+        </div>
+        {/* Hidden on mobile for premises as they are static */}
+        <div className="hidden sm:block px-3 py-2 text-gray-400 text-xs italic">
+          Premise
+        </div>
+        <div className="hidden sm:block px-3 py-2 text-gray-300 text-xs text-right">—</div>
+      </div>
     )
   }
 
   return (
-    <tr className="border-b border-gray-100 hover:bg-blue-50/30 group">
-      <td className="px-3 py-1.5 text-gray-400 font-mono text-xs w-10 select-none">
-        {step.line}
-      </td>
-      <td className="px-3 py-1.5">
+    <div className="flex flex-col sm:grid sm:grid-cols-[40px_1fr_180px_100px] hover:bg-blue-50/30 group transition-colors">
+      {/* Line Number - Mobile Header Style */}
+      <div className="flex items-center justify-between sm:justify-start bg-gray-50/50 sm:bg-transparent px-3 py-1 sm:py-2 border-b sm:border-0 border-gray-100">
+        <span className="sm:hidden text-[10px] font-bold text-gray-400 uppercase tracking-tight">Step</span>
+        <span className="text-gray-400 font-mono text-xs select-none">{step.line}</span>
+      </div>
+
+      {/* Formula Input */}
+      <div className="px-2 py-1.5 sm:px-3 sm:py-2 flex flex-col gap-1 border-b sm:border-0 border-gray-100">
+        <label className="sm:hidden text-[10px] font-bold text-gray-400 uppercase tracking-tight">Formula</label>
         <input
           type="text"
           value={step.formula}
@@ -79,23 +89,31 @@ export default function ProofRow({
           autoComplete="off"
           spellCheck={false}
         />
-      </td>
-      <td className="px-3 py-1.5 min-w-[180px]">
-        <RuleSelector
-          value={step.rule}
-          onChange={(value) => onUpdate({ rule: value })}
-        />
-      </td>
-      <td className="px-3 py-1.5 w-24">
+      </div>
+
+      {/* Rule Input */}
+      <div className="px-2 py-1.5 sm:px-3 sm:py-2 flex flex-col gap-1 border-b sm:border-0 border-gray-100">
+        <label className="sm:hidden text-[10px] font-bold text-gray-400 uppercase tracking-tight">Rule</label>
+        <div className="min-w-[140px]">
+          <RuleSelector
+            value={step.rule}
+            onChange={(value) => onUpdate({ rule: value })}
+          />
+        </div>
+      </div>
+
+      {/* Cited Lines Input */}
+      <div className="px-2 py-1.5 sm:px-3 sm:py-2 flex flex-col gap-1">
+        <label className="sm:hidden text-[10px] font-bold text-gray-400 uppercase tracking-tight">Lines</label>
         <input
           type="text"
           value={citedInput}
           onChange={(e) => handleCitedChange(e.target.value)}
           placeholder="1, 2"
-          className="w-full font-mono text-sm bg-transparent border-0 focus:outline-none focus:ring-1 focus:ring-blue-400 rounded px-1 py-0.5 placeholder:text-gray-300"
+          className="w-full font-mono text-sm bg-transparent border-0 focus:outline-none focus:ring-1 focus:ring-blue-400 rounded px-1 py-0.5 placeholder:text-gray-300 sm:text-right"
           autoComplete="off"
         />
-      </td>
-    </tr>
+      </div>
+    </div>
   )
 }

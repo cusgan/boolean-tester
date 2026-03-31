@@ -93,37 +93,27 @@ const ProofBuilder = forwardRef<ProofBuilderHandle, ProofBuilderProps>(
           onInsert={handleInsertSymbol}
         />
 
-        <div className="overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
-          <table className="w-full min-w-[520px] text-sm">
-            <thead className="bg-gray-100 border-b border-gray-200">
-              <tr>
-                <th className="px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide w-10">
-                  #
-                </th>
-                <th className="px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                  Formula
-                </th>
-                <th className="px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide w-48">
-                  Rule
-                </th>
-                <th className="px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide w-24">
-                  Lines
-                </th>
-              </tr>
-            </thead>
-            <tbody className="bg-white">
-              {steps.map((step, index) => (
-                <ProofRow
-                  key={index}
-                  step={step}
-                  isLocked={index < premiseCount}
-                  onUpdate={(updates) => updateStep(index, updates)}
-                  onFocus={() => setFocusedRowIndex(index)}
-                  focusedInputRef={focusedInputRef}
-                />
-              ))}
-            </tbody>
-          </table>
+        <div className="rounded-lg border border-gray-200 shadow-sm overflow-hidden bg-white">
+          {/* Header - Hidden on mobile */}
+          <div className="hidden sm:grid grid-cols-[40px_1fr_180px_100px] bg-gray-100 border-b border-gray-200 text-xs font-semibold text-gray-500 uppercase tracking-wide">
+            <div className="px-3 py-2">#</div>
+            <div className="px-3 py-2">Formula</div>
+            <div className="px-3 py-2">Rule</div>
+            <div className="px-3 py-2 text-right">Lines</div>
+          </div>
+
+          <div className="divide-y divide-gray-100">
+            {steps.map((step, index) => (
+              <ProofRow
+                key={index}
+                step={step}
+                isLocked={index < premiseCount}
+                onUpdate={(updates) => updateStep(index, updates)}
+                onFocus={() => setFocusedRowIndex(index)}
+                focusedInputRef={focusedInputRef}
+              />
+            ))}
+          </div>
         </div>
 
         <div className="flex gap-2">
@@ -142,23 +132,6 @@ const ProofBuilder = forwardRef<ProofBuilderHandle, ProofBuilderProps>(
           >
             Delete Last Step
           </button>
-        </div>
-
-        {/* Rules Legend */}
-        <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
-          <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-2">Rule Abbreviations</p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1 text-xs text-gray-500 font-mono">
-            <div><span className="text-gray-800 font-bold">MP</span>: Modus Ponens</div>
-            <div><span className="text-gray-800 font-bold">MT</span>: Modus Tollens</div>
-            <div><span className="text-gray-800 font-bold">HS</span>: Hypothetical Syllogism</div>
-            <div><span className="text-gray-800 font-bold">DS</span>: Disjunctive Syllogism</div>
-            <div><span className="text-gray-800 font-bold">Simp</span>: Simplification</div>
-            <div><span className="text-gray-800 font-bold">Conj</span>: Conjunction</div>
-            <div><span className="text-gray-800 font-bold">Add</span>: Addition</div>
-            <div><span className="text-gray-800 font-bold">Res</span>: Resolution</div>
-            <div><span className="text-gray-800 font-bold">DN</span>: Double Negation</div>
-            <div><span className="text-gray-800 font-bold">DeM</span>: De Morgan&apos;s</div>
-          </div>
         </div>
       </div>
     )
