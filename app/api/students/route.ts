@@ -1,5 +1,6 @@
 import { createServerClient } from '@/lib/supabase/server'
 import { COURSES, LEVELS, SECTIONS } from '@/lib/constants'
+import { IS_POSTTEST, STUDENT_TABLE } from '@/lib/config'
 
 export async function POST(request: Request) {
   let body: unknown
@@ -19,7 +20,7 @@ export async function POST(request: Request) {
     typeof course !== 'string' ||
     typeof level !== 'number' ||
     typeof section !== 'string' ||
-    typeof hasTakenDs1 !== 'boolean' ||
+    (!IS_POSTTEST && typeof hasTakenDs1 !== 'boolean') ||
     typeof confidenceLevel !== 'number' ||
     typeof difficultiesText !== 'string'
   ) {
@@ -45,7 +46,7 @@ export async function POST(request: Request) {
 
   // 1. Check if student exists and has started
   const { data: existing } = await supabase
-    .from('student_info')
+    .from(STUDENT_TABLE)
     .select('test_started_at')
     .eq('school_email', normalizedEmail)
     .single()
@@ -59,7 +60,7 @@ export async function POST(request: Request) {
 
   // 2. Upsert (allowed if new or not started)
   const { data, error } = await supabase
-    .from('student_info')
+    .from(STUDENT_TABLE)
     .upsert(
       {
         first_name: firstName.trim(),
@@ -68,7 +69,7 @@ export async function POST(request: Request) {
         course,
         level,
         section,
-        has_taken_ds1: hasTakenDs1,
+        ...(!IS_POSTTEST && { has_taken_ds1: hasTakenDs1 }),
         confidence_level: confidenceLevel,
         difficulties_text: difficultiesText.trim(),
         privacy_agreed: true,

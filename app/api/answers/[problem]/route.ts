@@ -1,10 +1,5 @@
 import { createServerClient } from '@/lib/supabase/server'
-
-const PROBLEM_TABLES: Record<string, string> = {
-  '1': 'problem_1_answers',
-  '2': 'problem_2_answers',
-  '3': 'problem_3_answers',
-}
+import { ANSWER_TABLES, STUDENT_TABLE } from '@/lib/config'
 
 export async function POST(
   request: Request,
@@ -12,7 +7,7 @@ export async function POST(
 ) {
   const { problem } = await params
 
-  const tableName = PROBLEM_TABLES[problem]
+  const tableName = ANSWER_TABLES[problem]
   if (!tableName) {
     return Response.json({ error: 'Invalid problem number' }, { status: 400 })
   }
@@ -43,7 +38,7 @@ export async function POST(
 
   // Verify student has started the test before accepting answers
   const { data: student, error: studentError } = await supabase
-    .from('student_info')
+    .from(STUDENT_TABLE)
     .select('test_started_at')
     .eq('school_email', normalizedEmail)
     .single()

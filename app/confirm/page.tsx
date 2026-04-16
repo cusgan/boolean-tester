@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useTestContext } from '@/context/TestContext'
+import { IS_POSTTEST, SITE_LABEL } from '@/lib/config'
 
 export default function ConfirmPage() {
   const router = useRouter()
@@ -65,10 +66,12 @@ export default function ConfirmPage() {
               <dt className="text-gray-500 font-medium">Section</dt>
               <dd className="text-gray-900 mt-0.5">{ctx.section}</dd>
             </div>
-            <div>
-              <dt className="text-gray-500 font-medium">Taken DS1 Before?</dt>
-              <dd className="text-gray-900 mt-0.5">{ctx.hasTakenDs1 ? 'Yes' : 'No, this is my first time'}</dd>
-            </div>
+            {!IS_POSTTEST && (
+              <div>
+                <dt className="text-gray-500 font-medium">Taken DS1 Before?</dt>
+                <dd className="text-gray-900 mt-0.5">{ctx.hasTakenDs1 ? 'Yes' : 'No, this is my first time'}</dd>
+              </div>
+            )}
             <div>
               <dt className="text-gray-500 font-medium">Confidence Level</dt>
               <dd className="text-gray-900 mt-0.5">{ctx.confidenceLevel} / 5</dd>
@@ -87,7 +90,7 @@ export default function ConfirmPage() {
               </svg>
               Research Participation Notice
             </p>
-            <p>• This is a <strong>research pretest</strong>. Your performance is <strong>not scored or graded</strong> for your course, but completing all problems is required for the study.</p>
+            <p>• This is a <strong>research {SITE_LABEL.toLowerCase()}</strong>. Your performance is <strong>not scored or graded</strong> for your course, but completing all problems is required for the study.</p>
             <p>• Please <strong>answer honestly</strong> based on your current understanding. Do not use external resources.</p>
             <p>• The test has a <strong>20-minute timer</strong> that starts immediately after the tutorial. It cannot be paused.</p>
             <p>• There are <strong>3 proof problems</strong>. You cannot go back once a problem is submitted.</p>

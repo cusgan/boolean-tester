@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useTestContext } from '@/context/TestContext'
 import { COURSES, LEVELS, SECTIONS, TIMER_DURATION } from '@/lib/constants'
+import { IS_POSTTEST, SITE_LABEL } from '@/lib/config'
 
 export default function StudentInfoPage() {
   const router = useRouter()
@@ -73,7 +74,7 @@ export default function StudentInfoPage() {
       setError('Please select your section.')
       return
     }
-    if (hasTakenDs1 === null) {
+    if (!IS_POSTTEST && hasTakenDs1 === null) {
       setError('Please answer whether you have taken DS1 before.')
       return
     }
@@ -102,7 +103,7 @@ export default function StudentInfoPage() {
           course,
           level: Number(level),
           section,
-          hasTakenDs1,
+          ...(!IS_POSTTEST && { hasTakenDs1 }),
           confidenceLevel,
           difficultiesText: difficultiesText.trim(),
         }),
@@ -128,7 +129,7 @@ export default function StudentInfoPage() {
         course,
         level: Number(level),
         section,
-        hasTakenDs1,
+        ...(!IS_POSTTEST && { hasTakenDs1: hasTakenDs1 ?? undefined }),
         confidenceLevel,
         difficultiesText: difficultiesText.trim(),
       })
@@ -147,7 +148,7 @@ export default function StudentInfoPage() {
       <div className="w-full max-w-lg">
         <div className="mb-8 text-center">
           <h1 className="text-2xl font-bold tracking-tight text-gray-900">DS1 Rules of Inference</h1>
-          <p className="mt-1 text-sm text-gray-500">Research Pretest — Student Information</p>
+          <p className="mt-1 text-sm text-gray-500">Research {SITE_LABEL} — Student Information</p>
         </div>
 
         <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8">
@@ -248,34 +249,36 @@ export default function StudentInfoPage() {
               </div>
             </div>
 
-            {/* Have you taken DS1 */}
-            <div>
-              <p className="text-sm font-medium text-gray-700 mb-2">
-                Have you taken Discrete Structures 1 (DS1) before? <span className="text-red-500">*</span>
-              </p>
-              <div className="flex gap-6">
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="radio"
-                    name="hasTakenDs1"
-                    checked={hasTakenDs1 === true}
-                    onChange={() => setHasTakenDs1(true)}
-                    className="text-blue-600 focus:ring-blue-500"
-                  />
-                  <span className="text-sm text-gray-700">Yes</span>
-                </label>
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="radio"
-                    name="hasTakenDs1"
-                    checked={hasTakenDs1 === false}
-                    onChange={() => setHasTakenDs1(false)}
-                    className="text-blue-600 focus:ring-blue-500"
-                  />
-                  <span className="text-sm text-gray-700">No, this is my first time</span>
-                </label>
+            {/* Have you taken DS1 — pretest only */}
+            {!IS_POSTTEST && (
+              <div>
+                <p className="text-sm font-medium text-gray-700 mb-2">
+                  Have you taken Discrete Structures 1 (DS1) before? <span className="text-red-500">*</span>
+                </p>
+                <div className="flex gap-6">
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="radio"
+                      name="hasTakenDs1"
+                      checked={hasTakenDs1 === true}
+                      onChange={() => setHasTakenDs1(true)}
+                      className="text-blue-600 focus:ring-blue-500"
+                    />
+                    <span className="text-sm text-gray-700">Yes</span>
+                  </label>
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="radio"
+                      name="hasTakenDs1"
+                      checked={hasTakenDs1 === false}
+                      onChange={() => setHasTakenDs1(false)}
+                      className="text-blue-600 focus:ring-blue-500"
+                    />
+                    <span className="text-sm text-gray-700">No, this is my first time</span>
+                  </label>
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Confidence Level */}
             <div>

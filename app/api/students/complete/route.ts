@@ -1,4 +1,5 @@
 import { createServerClient } from '@/lib/supabase/server'
+import { STUDENT_TABLE } from '@/lib/config'
 
 export async function POST(request: Request) {
   let body: unknown
@@ -19,7 +20,7 @@ export async function POST(request: Request) {
 
   // Set test_completed_at only if it's currently null (idempotent)
   const { error } = await supabase
-    .from('student_info')
+    .from(STUDENT_TABLE)
     .update({ test_completed_at: new Date().toISOString() })
     .eq('school_email', normalizedEmail)
     .is('test_completed_at', null)

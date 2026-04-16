@@ -8,8 +8,7 @@ import React, {
   useCallback,
 } from 'react'
 import type { TestState } from '@/lib/types'
-
-const LS_KEY = 'pretest_state'
+import { LS_KEY } from '@/lib/config'
 
 interface TestContextValue {
   // State fields (undefined before hydration)

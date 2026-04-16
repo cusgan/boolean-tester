@@ -20,7 +20,7 @@ export interface TestState {
   course: string
   level: number
   section: string
-  hasTakenDs1: boolean
+  hasTakenDs1?: boolean
   confidenceLevel: number
   difficultiesText: string
   timerStartedAt?: number

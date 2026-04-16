@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { useTestContext } from '@/context/TestContext'
-import { PROBLEMS } from '@/lib/problems'
+import { ACTIVE_PROBLEMS } from '@/lib/problems'
 import Timer from '@/components/Timer'
 import ProofBuilder from '@/components/ProofBuilder'
 import type { ProofBuilderHandle } from '@/components/ProofBuilder'
@@ -89,7 +89,7 @@ export default function TestPage() {
 
   if (!ctx.hydrated || !ctx.timerStartedAt) return null
 
-  const problem = PROBLEMS[currentProblem - 1]
+  const problem = ACTIVE_PROBLEMS[currentProblem - 1]
 
   return (
     <div className="min-h-screen pt-10">
