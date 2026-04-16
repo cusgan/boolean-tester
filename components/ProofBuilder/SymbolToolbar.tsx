@@ -11,7 +11,7 @@ interface SymbolToolbarProps {
 export default function SymbolToolbar({ focusedInputRef, onInsert }: SymbolToolbarProps) {
   return (
     <div className="flex flex-wrap gap-1 p-2 bg-gray-50 rounded-lg border border-gray-200">
-      <span className="text-xs text-gray-400 self-center mr-1 select-none">Symbols:</span>
+      <span className="text-xs text-gray-500 self-center mr-1 select-none">Symbols:</span>
       {SYMBOLS.map((symbol) => (
         <button
           key={symbol}

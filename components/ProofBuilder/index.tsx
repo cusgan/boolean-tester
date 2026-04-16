@@ -90,7 +90,7 @@ const ProofBuilder = forwardRef<ProofBuilderHandle, ProofBuilderProps>(
       <div className="space-y-3">
         <div className="rounded-lg border border-gray-200 shadow-sm overflow-hidden bg-white">
           {/* Header - Hidden on mobile */}
-          <div className="hidden sm:grid grid-cols-[40px_1fr_180px_100px] bg-gray-100 border-b border-gray-200 text-xs font-semibold text-gray-500 uppercase tracking-wide">
+          <div className="hidden sm:grid grid-cols-[40px_1fr_180px_100px] bg-gray-100 border-b border-gray-200 text-xs font-semibold text-gray-600 uppercase tracking-wide">
             <div className="px-3 py-2">#</div>
             <div className="px-3 py-2">Formula</div>
             <div className="px-3 py-2">Rule</div>

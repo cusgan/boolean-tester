@@ -133,7 +133,7 @@ export default function TutorialPage() {
             {submitting ? 'Starting…' : 'I Understood, Start the 20-Min Test →'}
           </button>
           
-          <p className="text-center text-xs text-gray-400">
+          <p className="text-center text-xs text-gray-500">
             Clicking this button will start the official timer.
           </p>
         </div>

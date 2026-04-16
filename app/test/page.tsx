@@ -101,7 +101,7 @@ export default function TestPage() {
         <div className="mb-6">
           <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
             <h1 className="text-xl font-bold text-gray-900">{problem.title}</h1>
-            <span className="text-xs font-medium text-gray-500 bg-gray-100 rounded-full px-3 py-1">
+            <span className="text-xs font-medium text-gray-600 bg-gray-100 rounded-full px-3 py-1">
               Problem {currentProblem} of 3
             </span>
           </div>

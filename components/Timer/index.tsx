@@ -60,7 +60,7 @@ export default function Timer({ timerStartedAt, onExpire }: TimerProps) {
         }
       `}
     >
-      <span className="mr-2 text-xs font-normal font-sans tracking-normal opacity-60">
+      <span className="mr-2 text-xs font-normal font-sans tracking-normal opacity-75">
         Time Remaining
       </span>
       <span className={isRed ? 'animate-pulse' : ''}>{display}</span>

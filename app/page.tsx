@@ -197,7 +197,7 @@ export default function StudentInfoPage() {
                 autoComplete="email"
                 className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
-              <p className="mt-1 text-xs text-gray-400">You will verify this on the next screen. Make sure it is correct.</p>
+              <p className="mt-1 text-xs text-gray-500">You will verify this on the next screen. Make sure it is correct.</p>
             </div>
 
             {/* Course / Level / Section */}
@@ -286,7 +286,7 @@ export default function StudentInfoPage() {
                 How would you rate your current confidence in proving using rules of inference? <span className="text-red-500">*</span>
               </p>
               <div className="flex justify-between items-center gap-2 max-w-sm">
-                <span className="text-xs text-gray-400">Very Low</span>
+                <span className="text-xs text-gray-500">Very Low</span>
                 {[1, 2, 3, 4, 5].map((num) => (
                   <button
                     key={num}
@@ -301,7 +301,7 @@ export default function StudentInfoPage() {
                     {num}
                   </button>
                 ))}
-                <span className="text-xs text-gray-400">Very High</span>
+                <span className="text-xs text-gray-500">Very High</span>
               </div>
             </div>
 
